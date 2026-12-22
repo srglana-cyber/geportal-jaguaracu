@@ -457,6 +457,30 @@ document.addEventListener('DOMContentLoaded', () => {
             color: '#22c55e',
             fillColor: '#15803d',
             desc: 'Propriedades e Fazendas Rurais'
+        },
+        cras: {
+            icon: 'fa-hands-holding-child',
+            size: [24, 24],
+            className: 'point-cras',
+            color: '#0d9488',
+            fillColor: '#115e59',
+            desc: 'Centro de Referência de Assistência Social (CRAS)'
+        },
+        pontes: {
+            icon: 'fa-bridge',
+            size: [24, 24],
+            className: 'point-pontes',
+            color: '#ea580c',
+            fillColor: '#9a3412',
+            desc: 'Pontes e Obras de Arte Especiais (DER/MG)'
+        },
+        radares_der: {
+            icon: 'fa-gauge-high',
+            size: [24, 24],
+            className: 'point-radares_der',
+            color: '#facc15',
+            fillColor: '#1e293b',
+            desc: 'Controladores e Redutores Eletrônicos de Velocidade (DER/MG)'
         }
     };
 
@@ -724,6 +748,36 @@ document.addEventListener('DOMContentLoaded', () => {
             active: false,
             style: { color: '#ffffff', fillColor: '#15803d', radius: 6.5, weight: 2 },
             baseZIndex: 605
+        },
+        {
+            id: 'cras',
+            name: 'CRAS (Assistência Social)',
+            varName: 'GEO_DATA_cras',
+            badge: 'CRAS',
+            geomType: 'point',
+            active: false,
+            style: { color: '#ffffff', fillColor: '#0d9488', radius: 7, weight: 2 },
+            baseZIndex: 625
+        },
+        {
+            id: 'pontes',
+            name: 'Pontes Rodoviárias (DER/MG)',
+            varName: 'GEO_DATA_pontes',
+            badge: 'Pontes',
+            geomType: 'point',
+            active: false,
+            style: { color: '#ffffff', fillColor: '#ea580c', radius: 7, weight: 2 },
+            baseZIndex: 630
+        },
+        {
+            id: 'radares_der',
+            name: 'Radares Eletrônicos (DER/MG)',
+            varName: 'GEO_DATA_radares_DER',
+            badge: 'Radares',
+            geomType: 'point',
+            active: false,
+            style: { color: '#facc15', fillColor: '#1e293b', radius: 7, weight: 2 },
+            baseZIndex: 635
         },
         // --- Camadas da Bacia do Onça Grande & Vulnerabilidade Ambiental ---
         {
@@ -1226,7 +1280,8 @@ document.addEventListener('DOMContentLoaded', () => {
         highlightFeature(layer, feature);
 
         const props = feature.properties || {};
-        const title = props.Atrativo || props.NOME || props.nome || props.name || props.NM_MUN || props.cod_imovel || props.UNIDADE || props.noriocomp || props.noespecif || props.categoria || layerCfg.name;
+        const cursoPonte = (props.CURSO_DAGU && props.CURSO_DAGU !== '0') ? `Ponte - ${props.CURSO_DAGU}` : null;
+        const title = props.Atrativo || props.NOME || props.Nome || props.nome || props.name || props.Local || cursoPonte || props.NM_MUN || props.cod_imovel || props.UNIDADE || props.noriocomp || props.noespecif || props.categoria || layerCfg.name;
         const color = layerCfg.style && layerCfg.style.color ? layerCfg.style.color : '#1e3a8a';
 
         if (inspectorHeader) {
@@ -1446,7 +1501,7 @@ document.addEventListener('DOMContentLoaded', () => {
             color: '#d97706',
             bgLight: '#fffbeb',
             border: '#fcd34d',
-            layers: ['rodovia_federal', 'rodovias', 'estradas_municipais', 'faces_logradouros']
+            layers: ['rodovia_federal', 'rodovias', 'estradas_municipais', 'faces_logradouros', 'pontes', 'radares_der']
         },
         {
             id: 'turismo',
@@ -1464,7 +1519,7 @@ document.addEventListener('DOMContentLoaded', () => {
             color: '#0284c7',
             bgLight: '#f0f9ff',
             border: '#7dd3fc',
-            layers: ['estabelecimento_saude', 'escolas', 'propriedades_rurais']
+            layers: ['estabelecimento_saude', 'escolas', 'cras', 'propriedades_rurais']
         }
     ];
 

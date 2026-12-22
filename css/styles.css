@@ -1177,6 +1177,25 @@ a.author-credit-link:hover .author-credit-box {
     border: 2px solid #ffffff;
 }
 
+/* 7. CRAS: Assistência Social / Verde-azulado */
+.point-cras {
+    background: linear-gradient(135deg, #0d9488, #115e59);
+    border: 2px solid #ffffff;
+}
+
+/* 8. Pontes (OAE - DER/MG): Laranja Queimado / Engenharia */
+.point-pontes {
+    background: linear-gradient(135deg, #ea580c, #9a3412);
+    border: 2px solid #ffffff;
+}
+
+/* 9. Radares Rodoviários (DER/MG): Grafite / Alerta Amarelo */
+.point-radares_der {
+    background: linear-gradient(135deg, #334155, #0f172a);
+    border: 2px solid #facc15;
+    color: #facc15;
+}
+
 /* GeoColaboração - Mídia e Fotos */
 .colab-media-container {
     margin: 8px 0;
